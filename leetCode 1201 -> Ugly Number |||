@@ -1,0 +1,56 @@
+class Solution {
+    long ab , bc, ac ,abc;
+
+    long res=  2_000_000_000L;
+
+
+    long gcd(long a ,long b){
+        while(a>0 && b>0){
+            if(a>b) a = a%b;
+            else b = b%a;
+        }
+        return a == 0 ? b : a;
+    }
+
+    long lcm(long a, long b){
+        return a/gcd(a ,b)*b;
+    }
+
+
+    long UglyCount(long x, long a,long b , long c){
+        long cnt = x/a + x/b + x/c;
+        cnt -=  x / ab;
+        cnt -=x/bc;
+        cnt -=x/ac;
+        cnt+=x/abc;
+
+        return cnt;
+    }
+    public int nthUglyNumber(int n, int a, int b, int c) {
+
+
+        ab =lcm(1L*a,1L*b);
+        ac =lcm(1L*a,1L*c);
+        bc =lcm(1L*b,1L*c);
+        abc = lcm(1L*ab , 1L*c);
+
+        long abc =lcm(1L*ab,1L*c);
+
+        long low = 1L;
+        long high = res;
+
+        while(low<=high){
+            long mid = low  + (high - low)/2;
+
+            if(UglyCount(mid , a ,b , c )>=n){
+                res = mid;
+                high = mid-1;
+            }
+            else low = mid+1;
+        }
+
+        return (int)res;
+
+    }
+    
+}
