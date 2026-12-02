@@ -1,0 +1,56 @@
+class MyDSU {
+    // define your DSU
+    int parent [] ;
+    int rank [] ;
+
+    public MyDSU(int n) {
+        // code here
+        parent = new int[n];
+        rank = new int[n];
+        
+        for(int i=0;i<n;i++){
+            parent[i]=i;
+            rank[i]=0;
+        }
+        
+    }
+
+    public int find(int x) {
+        
+        if(parent[x] == x){
+            return x;
+        }
+        
+        return parent[x]=find(parent[x]);
+        // code here
+    }
+
+        
+    public void unionSet(int x, int y) {
+        // code here
+        
+        int xp =find(x);
+        int yp = find(y);
+        
+        if(xp == yp) return;
+        
+        // if(rank[xp]>rank[yp]){
+        //     parent[yp] = xp;
+        // }
+        // else if(rank[xp]<rank[yp]){
+        //     parent[xp]=yp;
+        // }
+        // else {
+        //     parent[yp]=xp;
+        //     rank[xp]++;
+        // }
+        
+        parent[xp]=yp;
+        
+        
+        
+        
+        
+        
+    }
+};
