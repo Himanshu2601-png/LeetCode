@@ -1,0 +1,37 @@
+class Solution {
+
+    private int pyramids(int org [] []){
+        int rows = org.length;
+        int cols = org[0].length;
+
+        int grid [] [] = new int[rows][];
+        for(int i=0;i<rows;i++){
+            grid[i] = org[i].clone();
+        }
+
+        int result=0;
+
+        for(int i=1;i<rows;i++){
+            for(int j=1;j<cols-1;j++){
+                if(grid[i][j]==1 && grid[i-1][j]>=1){
+
+                    grid[i][j]=Math.min(grid[i-1][j-1] , grid[i-1][j+1])+1;
+                    result +=grid[i][j]-1;
+                }
+            }
+        }
+        return result;
+    }
+    public int countPyramids(int[][] grid) {
+        int res = pyramids(grid);
+        int row = grid.length;
+        int col  = grid[0].length;
+        int [][] reversed = new int[row][col];
+        for(int i=0;i<row;i++){
+            reversed[i]=grid[row-1-i];
+        }
+
+        res+=pyramids(reversed);
+        return res;
+    }
+}
