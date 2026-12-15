@@ -38,7 +38,7 @@ class Solution {
                     int [] r2={-1};
                     int [] c2={-1};
 
-                    dfs(land , i , j , r2 , c2);
+                    bfs(land , i , j , r2 , c2);
                     res.add(List.of(i,j , r2[0] , c2[0]));
                 }
             }
