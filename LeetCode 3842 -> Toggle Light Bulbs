@@ -1,0 +1,19 @@
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        List<Integer> ls = new ArrayList<>();
+        //HashMap<Integer,Integer> hm = new HashMap<>();
+        int num [] = new int[101];
+        Arrays.fill(num ,0);
+
+        for(int n : bulbs){
+            num[n]++;
+        }
+
+        for(int i=1;i<=100;i++){
+            if(num[i]%2 !=0){
+                ls.add(i);
+            }
+        }
+        return ls;
+    }
+}
