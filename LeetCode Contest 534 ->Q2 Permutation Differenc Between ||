@@ -1,0 +1,34 @@
+class Solution {
+    public long findPermutationDifference(String s, String t) {
+        HashMap<Character , ArrayList<Integer>> hm = new HashMap<>();
+
+        for(int i=0;i<s.length();i++){
+            char c =s.charAt(i);
+            if(hm.containsKey(c))
+                hm.get(c).add(i);
+
+            else {
+                ArrayList<Integer> ls = new ArrayList<>();
+                ls.add(i);
+                hm.put(c , ls);
+                 }
+        }
+
+        String [] tempArr ={s,t};
+        long sum=0;
+
+        HashMap<Character , Integer> count = new HashMap<>();
+        for(int i=0;i<t.length();i++){
+            char c = t.charAt(i);
+
+            ArrayList<Integer> ls = hm.get(c);
+            int idx = count.getOrDefault(c,0);
+
+            sum+= Math.abs(i - ls.get(idx));
+            count.put(c ,idx+1);
+        }
+        return sum;
+
+        
+    }
+}
